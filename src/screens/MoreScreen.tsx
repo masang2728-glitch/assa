@@ -15,7 +15,7 @@ const RECENT_DAYS = 7;
 
 const PUSH_DESC: Record<PushStatus, string> = {
   loading: "확인 중...",
-  on: "켜짐 · 일정 2일 전 저녁 7시에 알려드려요",
+  on: "켜짐 · 새 일정, 전날 밤 10시, 당일 오전 9시에 알려드려요",
   off: "꺼짐 · 눌러서 켜기",
   denied: "휴대폰 설정에서 알림이 차단돼 있어요",
   "need-install": "아이폰은 홈 화면에 추가한 앱에서 켤 수 있어요",

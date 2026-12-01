@@ -62,6 +62,9 @@ export async function createSchedule(input: CreateScheduleInput) {
     description: input.description?.trim() || null,
   });
   if (error) throw error;
+  // 알림을 켠 단원들에게 "새 일정" 푸시를 바로 보내 달라고 서버에 알린다.
+  // 실패해도 서버가 10분마다 다시 확인하므로 등록 자체에는 영향 없게 조용히 넘어간다.
+  fetch("/.netlify/functions/notify-new-schedule", { method: "POST" }).catch(() => {});
 }
 
 export type UpdateScheduleInput = CreateScheduleInput;

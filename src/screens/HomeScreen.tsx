@@ -234,7 +234,7 @@ export default function HomeScreen() {
             <div className="push-banner-icon">🔔</div>
             <div className="push-banner-text">
               <b>일정 알림 받기</b>
-              <span>연습·공연 2일 전에 휴대폰으로 알려드려요</span>
+              <span>새 일정·전날 밤·당일 아침에 휴대폰으로 알려드려요</span>
             </div>
             <button type="button" className="push-banner-on" disabled={push.busy} onClick={handleEnablePush}>
               {push.busy ? "..." : "켜기"}

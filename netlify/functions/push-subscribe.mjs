@@ -40,7 +40,7 @@ export default async (req) => {
   if (body.welcome && vapidReady()) {
     await sendPush(subscription, {
       title: "🔔 일정 알림이 켜졌어요",
-      body: "연습·공연 2일 전 저녁 7시에 알려드릴게요.",
+      body: "새 일정 등록 때, 일정 전날 밤 10시, 당일 오전 9시에 알려드릴게요.",
       url: "/#/home",
       tag: "assa-welcome",
     });
