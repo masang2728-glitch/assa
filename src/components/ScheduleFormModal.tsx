@@ -1,7 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { createSchedule, updateSchedule } from "../api/schedules";
-import type { Schedule } from "../types";
+import type { Schedule, ScheduleKind } from "../types";
 
 interface ScheduleFormModalProps {
   defaultDate: string;
@@ -17,6 +17,7 @@ export default function ScheduleFormModal({ defaultDate, schedule, onClose }: Sc
   const [endTime, setEndTime] = useState(schedule?.endTime ?? "21:00");
   const [place, setPlace] = useState(schedule?.place ?? "");
   const [description, setDescription] = useState(schedule?.description ?? "");
+  const [kind, setKind] = useState<ScheduleKind>(schedule?.kind ?? "연습");
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async () => {
@@ -26,7 +27,7 @@ export default function ScheduleFormModal({ defaultDate, schedule, onClose }: Sc
     }
     setSubmitting(true);
     try {
-      const payload = { date, title: title.trim(), startTime, endTime, place: place.trim(), description };
+      const payload = { date, title: title.trim(), startTime, endTime, place: place.trim(), description, kind };
       if (isEdit) {
         await updateSchedule(schedule.id, payload);
         toast.success("일정이 수정되었습니다.");
@@ -48,8 +49,29 @@ export default function ScheduleFormModal({ defaultDate, schedule, onClose }: Sc
         <div className="modal-title">{isEdit ? "일정 수정" : "새 일정 등록"}</div>
 
         <div className="field-label" style={{ marginTop: 0 }}>
-          일정명
+          구분
         </div>
+        <div className="kind-choice" role="group" aria-label="일정 구분">
+          {(
+            [
+              ["연습", "정기연습 · 세미나"],
+              ["공식", "공연 · 행사 · 간담회"],
+            ] as const
+          ).map(([k, sub]) => (
+            <button
+              key={k}
+              type="button"
+              className={"kind-choice-btn" + (kind === k ? " on" : "")}
+              aria-pressed={kind === k}
+              onClick={() => setKind(k)}
+            >
+              <b>{k === "공식" ? "공식 일정" : "연습"}</b>
+              <small>{sub}</small>
+            </button>
+          ))}
+        </div>
+
+        <div className="field-label">일정명</div>
         <input className="text-field" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="예: 정기연습" />
 
         <div className="field-label">날짜</div>

@@ -38,32 +38,33 @@ export function PageHeader({
   );
 }
 
+// 아래 메뉴: 홈 / 출석부 / 회비 / 더보기. 달력·멤버 화면은 홈의 "주요 메뉴" 타일로 들어간다.
 const NAV_ITEMS = [
   {
     to: "/home",
     label: "홈",
-    match: ["/home", "/respond", "/attendance", "/my-attendance"],
+    match: ["/home", "/respond", "/attendance", "/my-attendance", "/calendar", "/schedule", "/members"],
     icon: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   },
   {
-    to: "/calendar",
-    label: "달력",
-    match: ["/calendar", "/schedule"],
+    to: "/book",
+    label: "출석부",
+    match: ["/book"],
     icon: (
       <>
-        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-        <path d="M3.5 10h17M8 3v4M16 3v4" />
+        <rect x="4" y="3.5" width="16" height="17" rx="2" />
+        <path d="M8 8h8M8 12h8M8 16h5" />
       </>
     ),
   },
   {
-    to: "/members",
-    label: "멤버",
-    match: ["/members"],
+    to: "/dues",
+    label: "회비",
+    match: ["/dues"],
     icon: (
       <>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5" />
+        <rect x="3" y="6" width="18" height="13" rx="2" />
+        <path d="M3 10h18M7 15h4" />
       </>
     ),
   },

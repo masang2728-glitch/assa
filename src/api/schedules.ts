@@ -1,5 +1,5 @@
 import { supabase } from "../supabaseClient";
-import type { Schedule } from "../types";
+import type { Schedule, ScheduleKind } from "../types";
 
 function fromRow(row: any): Schedule {
   return {
@@ -10,6 +10,7 @@ function fromRow(row: any): Schedule {
     endTime: row.end_time,
     place: row.place,
     description: row.description ?? undefined,
+    kind: row.kind === "공식" ? "공식" : "연습",
     createdAt: new Date(row.created_at).getTime(),
   };
 }
@@ -50,6 +51,7 @@ export interface CreateScheduleInput {
   endTime: string;
   place: string;
   description?: string;
+  kind: ScheduleKind;
 }
 
 export async function createSchedule(input: CreateScheduleInput) {
@@ -60,6 +62,7 @@ export async function createSchedule(input: CreateScheduleInput) {
     end_time: input.endTime,
     place: input.place,
     description: input.description?.trim() || null,
+    kind: input.kind,
   });
   if (error) throw error;
   // 알림을 켠 단원들에게 "새 일정" 푸시를 바로 보내 달라고 서버에 알린다.
@@ -79,6 +82,7 @@ export async function updateSchedule(id: string, input: UpdateScheduleInput) {
       end_time: input.endTime,
       place: input.place,
       description: input.description?.trim() || null,
+      kind: input.kind,
     })
     .eq("id", id);
   if (error) throw error;

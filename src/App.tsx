@@ -11,6 +11,10 @@ import RespondScreen from "./screens/RespondScreen";
 import AttendanceScreen from "./screens/AttendanceScreen";
 import MyAttendanceScreen from "./screens/MyAttendanceScreen";
 import MoreScreen from "./screens/MoreScreen";
+import BookScreen from "./screens/BookScreen";
+import BookCheckScreen from "./screens/BookCheckScreen";
+import DuesScreen from "./screens/DuesScreen";
+import DuesSettingsScreen from "./screens/DuesSettingsScreen";
 import SplashScreen from "./components/SplashScreen";
 
 function RequireSession({ children }: { children: React.ReactNode }) {
@@ -37,6 +41,10 @@ const PROTECTED: { path: string; element: React.ReactNode }[] = [
   { path: "/my-attendance", element: <MyAttendanceScreen /> },
   { path: "/members", element: <MembersScreen /> },
   { path: "/more", element: <MoreScreen /> },
+  { path: "/book", element: <BookScreen /> },
+  { path: "/book/:scheduleId", element: <BookCheckScreen /> },
+  { path: "/dues", element: <DuesScreen /> },
+  { path: "/dues/settings", element: <DuesSettingsScreen /> },
 ];
 
 function App() {

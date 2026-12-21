@@ -16,8 +16,11 @@ export interface Schedule {
   endTime: string; // "HH:MM"
   place: string;
   description?: string;
+  kind: ScheduleKind; // 출석부 구분: 연습(월별 표) / 공식(연간 표)
   createdAt: number; // epoch millis
 }
+
+export type ScheduleKind = "연습" | "공식";
 
 export interface AttendanceRecord {
   id: string;
